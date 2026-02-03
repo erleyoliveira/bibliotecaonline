@@ -1,0 +1,16 @@
+<header>
+  <app-cabecalho></app-cabecalho>
+</header>
+
+<div class="layout-container d-flex justify-content-start">
+  <nav class="menulateral">
+    <app-menulateral></app-menulateral>
+  </nav>
+
+  <main class="conteudo p-4">
+    <router-outlet></router-outlet> 
+  </main>
+</div>
+
+<app-mensagem></app-mensagem>
+<app-loading></app-loading>

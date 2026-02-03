@@ -1,0 +1,57 @@
+<div>
+    <h2 class="titulo">Consultar Livro</h2>
+</div>
+<div class="card mt-3">
+    <div class="card-body">
+        <form [formGroup]="livroForm" (ngSubmit)="salvar()">
+            <div class="row mb-3">
+                <div class="col-6">
+                    <label for="titulo" class="form-label" class="titulo">Título</label>
+                    <input type="text" class="form-control" id="titulo" formControlName="titulo" />
+                </div>
+                <div class="col-6">
+                    <label for="editora" class="form-label" class="titulo">Editora</label>
+                    <input type="text" class="form-control" id="editora" formControlName="editora" />
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-4">
+                    <label for="edicao" class="form-label" class="titulo">Edição</label>
+                    <input type="number" class="form-control" id="edicao" formControlName="edicao" min="1" max="99" />
+                </div>
+                <div class="col-4">
+                    <label for="anoPublicacao" class="form-label" class="titulo">Ano de Publicação</label>
+                    <input type="text" class="form-control" id="anoPublicacao" formControlName="anoPublicacao" />
+                </div>
+                <div class="col-4">
+                    <label for="valor" class="form-label" class="titulo">Valor</label>
+                    <input type="text" class="form-control" id="valor" formControlName="valor"
+                        currencyMask [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',', align: 'left' }" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <label for="autores" class="form-label" class="titulo">Autores</label>
+                    <ng-select [items]="autores$ | async" bindLabel="nome" formControlName="autores" 
+                        [multiple]="true" [clearable]="true" [searchable]="true" placeholder="Digite para filtrar"
+                        [appendTo]="'body'" dropdownPosition="bottom">
+                    </ng-select>
+                </div>
+                <div class="col-6">
+                    <label for="assuntos" class="form-label" class="titulo">Assuntos</label>
+                    <ng-select [items]="assuntos$ | async" bindLabel="descricao" formControlName="assuntos" 
+                        [multiple]="true" [clearable]="true" [searchable]="true" placeholder="Digite para filtrar"
+                        [appendTo]="'body'" dropdownPosition="bottom">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-danger me-auto" (click)="excluir()">Excluir</button>
+                    <button type="button" class="btn btn-outline-secondary" (click)="voltar()">Voltar</button>
+                    <button type="submit" class="btn botao" [disabled]="livroForm.invalid">Salvar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

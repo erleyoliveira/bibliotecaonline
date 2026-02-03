@@ -1,0 +1,37 @@
+<div class="row align-items-center">
+    <div class="col-8">
+        <h2 class="titulo">Listar Autores</h2>
+    </div>
+    <div class="col-4 d-flex justify-content-end">
+        <button type="button" class="btn botao" (click)="incluir()">Incluir</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="width: 90%;">Nome</th>
+                    <th style="width: 10%;">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let autor of autores" style="cursor: pointer;">
+                    <td (click)="consultar(autor.id)">{{ autor.nome }}</td>
+                    <td (click)="excluir(autor.id)" style="color: red;"><i class="bi bi-trash"></i></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-center">
+            <ngb-pagination
+                [collectionSize]="totalElementos"
+                [page]="pagina + 1" 
+                [pageSize]="8"
+                [maxSize]="5"
+                [boundaryLinks]="true"
+                (pageChange)="onPageChange($event)">
+            </ngb-pagination>
+        </div>
+    </div>
+</div>

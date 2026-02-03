@@ -1,0 +1,18 @@
+<header class="py-3 mb-3 border-bottom">
+    <div class="container-fluid d-grid gap-3 align-items-center" style="grid-template-columns: 1fr 2fr">
+        <div>
+            <a href="#" class="cabecalho">
+                <img src="assets/logo.png" alt="Logo Biblioteca Online" />
+            </a>
+        </div>
+        <div class="d-flex align-items-center">
+            <div class="flex-shrink-0 dropdown" ngbDropdown> <a class="d-block link-body-emphasis text-decoration-none dropdown-toggle" 
+                ngbDropdownToggle> <span>{{nome}}</span>
+                    <i class="bi bi-person-circle"></i>
+                </a>
+                <ul ngbDropdownMenu class="dropdown-menu text-small shadow"> <li><button ngbDropdownItem class="dropdown-item" >Sign out</button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>

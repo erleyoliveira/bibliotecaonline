@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="relatorio_livros" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="87900063-ce84-4d7b-9274-03961f46a74a">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Arial" fontSize="26" isBold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<subDataset name="LivroDataSet" uuid="cd3d3797-00e3-4a9a-88b6-48d91316f5cc">
+		<field name="assuntos" class="java.lang.String"/>
+		<field name="titulo" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="TITULO_RELATORIO" class="java.lang.String"/>
+	<parameter name="LOGO" class="java.io.InputStream"/>
+	<field name="autor" class="java.lang.String"/>
+	<field name="livros" class="java.util.List"/>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{autor}]]></groupExpression>
+		<groupHeader>
+			<band height="23">
+				<rectangle radius="0">
+					<reportElement key="rectangle-2" positionType="Float" mode="Opaque" x="2" y="5" width="550" height="17" forecolor="#FFFFFF" backcolor="#CEE6F2" uuid="2c84c58b-3e50-4335-a7da-925343136766"/>
+				</rectangle>
+				<staticText>
+					<reportElement x="8" y="7" width="48" height="14" uuid="e307ace1-8bdd-4675-8bbb-766021b334ea"/>
+					<text><![CDATA[Autor:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="56" y="7" width="496" height="16" uuid="d55557ec-2c7e-4ff1-a44f-d874f3c303b7"/>
+					<textFieldExpression><![CDATA[$F{autor}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="74" splitType="Stretch">
+			<textField>
+				<reportElement x="100" y="21" width="360" height="30" uuid="90e4429d-0801-4862-9ae1-7a939902fec3"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TITULO_RELATORIO}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="2" y="1" width="65" height="65" uuid="d4942617-c100-479a-86b0-3abfd14c7cc6"/>
+				<imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<detail>
+		<band height="58" splitType="Stretch">
+			<componentElement>
+				<reportElement mode="Transparent" x="2" y="0" width="550" height="50" uuid="2effe928-2766-4831-990a-f6b2020e6b1b"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="LivroDataSet" uuid="5e0a6886-1b3a-438d-86e7-f0361cafb163">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{livros})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="50" width="550">
+						<rectangle radius="0">
+							<reportElement key="rectangle-2" positionType="Float" mode="Opaque" x="0" y="0" width="550" height="50" forecolor="#FFFFFF" backcolor="#EDEDED" uuid="3e5ccd09-dc5d-4a00-8ede-1cabb8939c61"/>
+						</rectangle>
+						<staticText>
+							<reportElement x="8" y="10" width="48" height="14" uuid="eeeb695c-3f1f-43f5-84b5-ca44e7484104"/>
+							<textElement>
+								<font isBold="true"/>
+							</textElement>
+							<text><![CDATA[Livro:]]></text>
+						</staticText>
+						<textField>
+							<reportElement x="56" y="10" width="490" height="16" uuid="08597113-ae74-45c4-a508-8e0fc40d3236"/>
+							<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement x="56" y="30" width="60" height="14" uuid="a1060a6e-61cb-4c1b-ab17-9b1d851a04b7"/>
+							<textElement>
+								<font isBold="true"/>
+							</textElement>
+							<text><![CDATA[Assuntos:]]></text>
+						</staticText>
+						<textField>
+							<reportElement x="120" y="30" width="420" height="16" uuid="d2c47e45-a48f-436b-8fb7-ea710e0a3b98"/>
+							<textFieldExpression><![CDATA[$F{assuntos}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="39" splitType="Stretch">
+			<textField>
+				<reportElement style="Column header" x="433" y="0" width="80" height="20" uuid="deb23d85-47bb-4de6-978e-113ff117188c"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="Column header" x="513" y="0" width="40" height="20" uuid="c6ce76ba-6e11-41e2-9415-72dc2eff001b"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement style="Column header" x="0" y="0" width="197" height="20" uuid="5a79d2a0-bcde-4ad5-adf0-c4eb2066f6dd"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

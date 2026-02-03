@@ -1,0 +1,9 @@
+<div class="menulateral">
+    <ul class="list-unstyled m-3">
+        <li *ngFor="let menu of menus" class="mb-3">
+            <a [routerLink]="menu.rota">
+                <i class="bi bi-{{menu.icone}}"></i> {{ menu.nome }}
+            </a>
+        </li>
+    </ul>
+</div>
