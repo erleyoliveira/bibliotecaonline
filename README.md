@@ -8,9 +8,9 @@ Este projeto tem como objetivo fornecer uma plataforma para gerenciamento de liv
 - Relatórios.
 
 # Stack Técnica
-Backend: Java 21
-Banco de Dados: H2
-Frontend: Angular 15
+- Backend: Java 21
+- Banco de Dados: H2
+- Frontend: Angular 15
 
 # Como Executar o Projeto
 - Executar a classe BibliotecaonlineApplication para rodar o backend;
